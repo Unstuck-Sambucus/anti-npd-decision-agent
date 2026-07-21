@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anti-NPD Agent"
+  short_description: "Analyze conversation patterns and probabilistic persona transitions"
+  default_prompt: "Analyze this redacted conversation with Anti-NPD Agent, identify the interaction flow and personas, calculate next-state probabilities, and write an evidence-bounded Observer Note."

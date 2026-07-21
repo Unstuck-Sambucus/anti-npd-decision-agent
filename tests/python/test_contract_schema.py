@@ -30,6 +30,12 @@ def assert_invalid_prior_cell(schema, prior_cell):
         Draft202012Validator(prior_cell_schema).validate(prior_cell)
 
 
+def assert_valid_candidate_result(schema, candidate_result):
+    candidate_result_schema = deepcopy(schema["$defs"]["CandidateResult"])
+    candidate_result_schema["$defs"] = schema["$defs"]
+    Draft202012Validator(candidate_result_schema).validate(candidate_result)
+
+
 def test_basic_transition_fixture_matches_schema(schema, contract):
     Draft202012Validator(schema).validate(contract)
 
@@ -169,6 +175,68 @@ def test_probability_maps_require_five_percentage_point_increments(schema, map_n
     }
     prior_cell[map_name][next(iter(prior_cell[map_name]))] = 0.01
     assert_invalid_prior_cell(schema, prior_cell)
+
+
+def test_candidate_result_allows_precise_engine_posterior_probabilities(schema):
+    candidate_result = {
+        "persona": "工作牛马",
+        "next_state_probabilities": {
+            "ordinary_contact": 0.03,
+            "soft_probe": 0.07,
+            "anxiety": 0.11,
+            "scrutiny": 0.13,
+            "pressure": 0.19,
+            "boundary": 0.09,
+            "cooling": 0.17,
+            "continued_pressure": 0.12,
+            "reopening": 0.09,
+        },
+        "outcome_probabilities": {
+            "cooled": 0.23,
+            "held": 0.27,
+            "continued": 0.31,
+            "escalated": 0.19,
+        },
+        "expected_utility": 0.42,
+        "evidence_source": "candidate",
+        "effective_sample_size": 3.5,
+    }
+    assert_valid_candidate_result(schema, candidate_result)
+
+
+def test_model_result_allows_precise_engine_posterior_probabilities(schema):
+    model_result = {
+        "schema_version": 1,
+        "model_version": "public-prior-v1",
+        "as_of": "2026-07-20T12:00:00+00:00",
+        "current_state": "pressure",
+        "candidates": [{
+            "persona": "工作牛马",
+            "next_state_probabilities": {
+                "ordinary_contact": 0.03,
+                "soft_probe": 0.07,
+                "anxiety": 0.11,
+                "scrutiny": 0.13,
+                "pressure": 0.19,
+                "boundary": 0.09,
+                "cooling": 0.17,
+                "continued_pressure": 0.12,
+                "reopening": 0.09,
+            },
+            "outcome_probabilities": {
+                "cooled": 0.23,
+                "held": 0.27,
+                "continued": 0.31,
+                "escalated": 0.19,
+            },
+            "expected_utility": 0.42,
+            "evidence_source": "candidate",
+            "effective_sample_size": 3.5,
+        }],
+    }
+    model_result_schema = deepcopy(schema["$defs"]["ModelResult"])
+    model_result_schema["$defs"] = schema["$defs"]
+    Draft202012Validator(model_result_schema).validate(model_result)
 
 
 @pytest.mark.parametrize(

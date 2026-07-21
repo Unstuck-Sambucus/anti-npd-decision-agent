@@ -23,7 +23,7 @@
       "type": "string",
       "enum": ["very_limited", "emerging", "established"]
     },
-    "StateProbabilityMap": {
+    "RoundedStateProbabilityMap": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -49,7 +49,7 @@
         "reopening": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05}
       }
     },
-    "OutcomeProbabilityMap": {
+    "RoundedOutcomeProbabilityMap": {
       "type": "object",
       "additionalProperties": false,
       "required": ["cooled", "held", "continued", "escalated"],
@@ -58,6 +58,43 @@
         "held": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
         "continued": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
         "escalated": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05}
+      }
+    },
+    "PosteriorStateProbabilityMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ordinary_contact",
+        "soft_probe",
+        "anxiety",
+        "scrutiny",
+        "pressure",
+        "boundary",
+        "cooling",
+        "continued_pressure",
+        "reopening"
+      ],
+      "properties": {
+        "ordinary_contact": {"type": "number", "minimum": 0, "maximum": 1},
+        "soft_probe": {"type": "number", "minimum": 0, "maximum": 1},
+        "anxiety": {"type": "number", "minimum": 0, "maximum": 1},
+        "scrutiny": {"type": "number", "minimum": 0, "maximum": 1},
+        "pressure": {"type": "number", "minimum": 0, "maximum": 1},
+        "boundary": {"type": "number", "minimum": 0, "maximum": 1},
+        "cooling": {"type": "number", "minimum": 0, "maximum": 1},
+        "continued_pressure": {"type": "number", "minimum": 0, "maximum": 1},
+        "reopening": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "PosteriorOutcomeProbabilityMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cooled", "held", "continued", "escalated"],
+      "properties": {
+        "cooled": {"type": "number", "minimum": 0, "maximum": 1},
+        "held": {"type": "number", "minimum": 0, "maximum": 1},
+        "continued": {"type": "number", "minimum": 0, "maximum": 1},
+        "escalated": {"type": "number", "minimum": 0, "maximum": 1}
       }
     },
     "PublicPriorMetadata": {
@@ -101,8 +138,8 @@
         "current_state": {"$ref": "#/$defs/State"},
         "previous_persona": {"anyOf": [{"$ref": "#/$defs/Persona"}, {"type": "null"}]},
         "candidate_persona": {"$ref": "#/$defs/RankablePersona"},
-        "next_state_probabilities": {"$ref": "#/$defs/StateProbabilityMap"},
-        "outcome_probabilities": {"$ref": "#/$defs/OutcomeProbabilityMap"}
+        "next_state_probabilities": {"$ref": "#/$defs/RoundedStateProbabilityMap"},
+        "outcome_probabilities": {"$ref": "#/$defs/RoundedOutcomeProbabilityMap"}
       }
     },
     "ModelInput": {
@@ -126,8 +163,8 @@
       "required": ["persona", "next_state_probabilities", "outcome_probabilities", "expected_utility", "evidence_source", "effective_sample_size"],
       "properties": {
         "persona": {"$ref": "#/$defs/RankablePersona"},
-        "next_state_probabilities": {"$ref": "#/$defs/StateProbabilityMap"},
-        "outcome_probabilities": {"$ref": "#/$defs/OutcomeProbabilityMap"},
+        "next_state_probabilities": {"$ref": "#/$defs/PosteriorStateProbabilityMap"},
+        "outcome_probabilities": {"$ref": "#/$defs/PosteriorOutcomeProbabilityMap"},
         "expected_utility": {"type": "number"},
         "evidence_source": {"type": "string", "enum": ["global_prior", "candidate", "state_candidate", "state_previous_candidate"]},
         "effective_sample_size": {"type": "number", "minimum": 0},

@@ -23,9 +23,52 @@
       "type": "string",
       "enum": ["very_limited", "emerging", "established"]
     },
-    "ProbabilityMap": {
+    "StateProbabilityMap": {
       "type": "object",
-      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "ordinary_contact": {"type": "number", "minimum": 0, "maximum": 1},
+        "soft_probe": {"type": "number", "minimum": 0, "maximum": 1},
+        "anxiety": {"type": "number", "minimum": 0, "maximum": 1},
+        "scrutiny": {"type": "number", "minimum": 0, "maximum": 1},
+        "pressure": {"type": "number", "minimum": 0, "maximum": 1},
+        "boundary": {"type": "number", "minimum": 0, "maximum": 1},
+        "cooling": {"type": "number", "minimum": 0, "maximum": 1},
+        "continued_pressure": {"type": "number", "minimum": 0, "maximum": 1},
+        "reopening": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "OutcomeProbabilityMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "cooled": {"type": "number", "minimum": 0, "maximum": 1},
+        "held": {"type": "number", "minimum": 0, "maximum": 1},
+        "continued": {"type": "number", "minimum": 0, "maximum": 1},
+        "escalated": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "PublicPriorMetadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provenance",
+        "minimum_private_support",
+        "probability_increment",
+        "prior_strength",
+        "half_life_days"
+      ],
+      "properties": {
+        "provenance": {
+          "const": ["creator-derived", "privacy-coarsened", "not population-calibrated"]
+        },
+        "minimum_private_support": {"const": 20},
+        "probability_increment": {"const": 0.05},
+        "prior_strength": {"const": 8},
+        "half_life_days": {"const": 7}
+      }
     },
     "Observation": {
       "type": "object",
@@ -48,18 +91,19 @@
         "current_state": {"$ref": "#/$defs/State"},
         "previous_persona": {"anyOf": [{"$ref": "#/$defs/Persona"}, {"type": "null"}]},
         "candidate_persona": {"$ref": "#/$defs/RankablePersona"},
-        "next_state_probabilities": {"$ref": "#/$defs/ProbabilityMap"},
-        "outcome_probabilities": {"$ref": "#/$defs/ProbabilityMap"},
+        "next_state_probabilities": {"$ref": "#/$defs/StateProbabilityMap"},
+        "outcome_probabilities": {"$ref": "#/$defs/OutcomeProbabilityMap"},
         "effective_sample_size": {"type": "number", "minimum": 0}
       }
     },
     "ModelInput": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["schema_version", "model_version", "as_of", "current_state", "previous_persona", "candidate_personas", "observations"],
+      "required": ["schema_version", "model_version", "public_prior", "as_of", "current_state", "previous_persona", "candidate_personas", "observations"],
       "properties": {
         "schema_version": {"const": 1},
         "model_version": {"const": "public-prior-v1"},
+        "public_prior": {"$ref": "#/$defs/PublicPriorMetadata"},
         "as_of": {"type": "string", "format": "date-time"},
         "current_state": {"$ref": "#/$defs/State"},
         "previous_persona": {"anyOf": [{"$ref": "#/$defs/Persona"}, {"type": "null"}]},
@@ -73,8 +117,8 @@
       "required": ["persona", "next_state_probabilities", "outcome_probabilities", "expected_utility", "evidence_source", "effective_sample_size"],
       "properties": {
         "persona": {"$ref": "#/$defs/RankablePersona"},
-        "next_state_probabilities": {"$ref": "#/$defs/ProbabilityMap"},
-        "outcome_probabilities": {"$ref": "#/$defs/ProbabilityMap"},
+        "next_state_probabilities": {"$ref": "#/$defs/StateProbabilityMap"},
+        "outcome_probabilities": {"$ref": "#/$defs/OutcomeProbabilityMap"},
         "expected_utility": {"type": "number"},
         "evidence_source": {"type": "string", "enum": ["global_prior", "candidate", "state_candidate", "state_previous_candidate"]},
         "effective_sample_size": {"type": "number", "minimum": 0},

@@ -1,6 +1,13 @@
 {
   "schema_version": 1,
   "model_version": "public-prior-v1",
+  "public_prior": {
+    "provenance": ["creator-derived", "privacy-coarsened", "not population-calibrated"],
+    "minimum_private_support": 20,
+    "probability_increment": 0.05,
+    "prior_strength": 8,
+    "half_life_days": 7
+  },
   "as_of": "2026-07-20T00:00:00Z",
   "current_state": "pressure",
   "previous_persona": "理想女儿",

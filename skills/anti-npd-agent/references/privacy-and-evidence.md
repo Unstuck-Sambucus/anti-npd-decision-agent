@@ -10,6 +10,8 @@ Do not save raw conversation text by default. Do not create a persistent profile
 
 Keep public prior information separate from local observations. The public prior is a privacy-coarsened, creator-derived reference used by the deterministic script; it is not a finding about this conversation, a population estimate, or an individual profile. Local observations are limited to linguistic patterns visible in the redacted turns supplied for this analysis.
 
+The public prior is explicitly `creator-derived`, `privacy-coarsened`, and `not population-calibrated`. Reported probabilities from it must be rounded to five-percentage-point increments (`0.05`). The deterministic engine uses a fixed public pseudocount prior strength of `8`; do not reinterpret or replace that value with a private sample count or an inferred calibration parameter.
+
 Use evidence labels only when they are returned by successful engine output. Never invent, infer, rename, or upgrade an evidence label. If the script does not run successfully, do not make probability claims, provide numeric likelihoods, or imply model-backed ranking. Instead, describe only qualitative possibilities and say that the model output is unavailable.
 
 ## Diagnostic Boundary

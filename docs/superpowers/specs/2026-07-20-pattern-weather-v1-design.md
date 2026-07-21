@@ -12,22 +12,31 @@ V1 accepts only manually entered observations and synthetic examples. It does no
 
 The private NPD Decision Machine is an inspiration for the product structure only. The public repository must not contain or derive its defaults from private messages, annotations, reports, prompts, databases, logs, environment files, learned weights, or distinctive aggregate statistics.
 
-## Positioning and Language
+## Product Surfaces and Positioning
 
-The product uses neutral, non-clinical language. It does not use NPD, manipulation detector, mother, diagnosis, abuse classification, or claims about another person's intent.
+The public project has two coordinated surfaces that share the same persona taxonomy, Observer Note rubric, probability model, and evidence boundaries:
+
+1. **Pattern Weather / 关系气象图**: the browser-local visual product for the broadest audience.
+2. **Anti-NPD Agent**: an installable Codex skill for users who prefer to paste a short conversation and receive the analysis conversationally.
+
+The browser product uses neutral, non-clinical language. The skill deliberately uses `NPD` as a memorable brand hook, but neither surface diagnoses NPD, determines whether another person has a personality disorder, or claims certainty about another person's intent.
 
 Working name:
 
 - English: Pattern Weather
 - Chinese: 关系气象图
 
-The initial repository slug contains `anti-npd`, but that wording is treated as an implementation detail. It does not appear in the product name, page metadata, interface copy, examples, generated cards, or public description. The repository may be renamed later without changing the application.
+The repository slug `anti-npd-decision-agent` aligns with the skill brand. Browser-facing page metadata and generated cards use Pattern Weather rather than Anti-NPD Agent.
 
 Core framing: a weather forecast for communication patterns, paired with a small cast of response personas. Probabilities describe observed transitions, not truths about a person.
 
 The personas are strategy archetypes, not personality types. A user can move between them from one interaction to the next. The interface consistently says "response mode" or "persona used in this turn" and never labels the user as permanently being one of them.
 
 The interface is bilingual, with Chinese as the initial default and English available from the first release.
+
+The Anti-NPD Agent description always includes this boundary:
+
+> A communication-pattern analysis agent for identifying interaction flows, response personas, and possible next-step dynamics. It does not diagnose NPD or determine whether another person has a personality disorder.
 
 ## User Flow
 
@@ -119,7 +128,47 @@ V1 must function without an API key. The default experience uses manual selectio
 
 Optional AI classification is deferred until after the initial V1 release. When added, it must sit behind a clear consent boundary. Users provide their own compatible API key, held in memory for the current session only. Before a request is sent, the interface states that the selected text will leave the device. AI mode remains off by default and is never required for the core experience.
 
+## Anti-NPD Agent Skill
+
+The technical skill name is `anti-npd-agent`; the display name is `Anti-NPD Agent`.
+
+The skill triggers when a user asks to analyze a short conversation, identify response personas, produce a third-person relationship-pattern observation, compare next-turn strategies, or estimate likely interaction transitions.
+
+Its default workflow is:
+
+1. Display a concise privacy reminder and suggest removing names, addresses, employers, medical identifiers, and other identifying details.
+2. Accept roughly 8-20 pasted conversation turns or a structured list of observations.
+3. Confirm speaker mapping and flag missing ending or outcome context.
+4. Identify interaction states and persona movements.
+5. Run the bundled deterministic probability script when sufficient structured observations are available.
+6. Produce the evidence-bounded Observer Note.
+7. Present three persona options for the next turn with probabilities, uncertainty, and cautions.
+8. Avoid writing files, retaining text, or creating a local profile unless the user explicitly asks.
+
+The skill package lives in the same public repository:
+
+```text
+skills/anti-npd-agent/
+├── SKILL.md
+├── agents/
+│   └── openai.yaml
+├── references/
+│   ├── personas.md
+│   ├── observer-note-rubric.md
+│   └── privacy-and-evidence.md
+└── scripts/
+    └── pattern_model.py
+```
+
+`SKILL.md` remains concise. Detailed persona definitions, prose constraints, and privacy rules live in references that are loaded only when needed. The deterministic script accepts structured JSON and returns posterior probabilities, uncertainty, evidence quality, and ranked personas; it never receives or stores raw conversation text.
+
+The skill and website share a versioned domain schema and probability behavior. They may have different interfaces, but the same structured input must produce the same numeric result.
+
+The skill is installable directly from the public GitHub repository through the Codex skill installer. Its default prompt is bilingual and immediately asks for a redacted short conversation, so installation does not require configuring a separate application or API key.
+
 ## Privacy and Safety
+
+For the Pattern Weather website:
 
 - All observations and learned counts remain in browser storage.
 - There is no user account, backend database, or message-text analytics.
@@ -131,6 +180,11 @@ Optional AI classification is deferred until after the initial V1 release. When 
 - No third-party scripts receive observation text.
 - Static hosting uses a restrictive content security policy where supported.
 - Optional AI calls require per-session disclosure and explicit activation.
+
+The two surfaces have different privacy boundaries, stated prominently before input:
+
+- **Pattern Weather website**: conversation text remains inside the browser by default.
+- **Anti-NPD Agent skill**: pasted text is sent to Codex for analysis. The skill prompts for redaction, limits analysis to the supplied excerpt, and does not save raw text automatically.
 
 ## Interface
 
@@ -168,6 +222,8 @@ Modules are isolated by responsibility:
 - `ui`: onboarding, conversation entry, Observer Note, pattern map, persona comparison, share card
 - `privacy`: redaction checks and optional-AI consent boundary
 
+The repository also contains the distributable `skills/anti-npd-agent` package. Shared schemas and probability fixtures are copied or generated from one canonical source during release so website and skill results cannot silently drift.
+
 ## Error Handling
 
 - Invalid imports are rejected without replacing existing local data.
@@ -185,6 +241,10 @@ The probability engine receives deterministic unit tests covering priors, poster
 
 Observer Note tests use fixed structured conversations and verify sequence accuracy, persona references, evidence-boundary wording, avoidance of unsupported motive claims, and stable output for the same input.
 
+Skill validation checks frontmatter, triggering language, agent metadata, reference links, and the bundled probability script. Forward tests cover Chinese and English prompts, incomplete conversations, emotionally loaded excerpts, insufficient evidence, and explicit requests for diagnosis.
+
+Cross-surface contract tests verify that the website engine and skill script return matching probabilities for the same sanitized fixtures.
+
 Privacy tests confirm that share cards exclude raw text and names, local deletion removes stored profiles, imports cannot inject unsupported fields, and the default application makes no network requests containing observation data.
 
 Browser-level tests cover onboarding, short-conversation entry, correction of suggested labels, Observer Note generation, pattern rendering, persona comparison, export/import, and full local deletion.
@@ -198,6 +258,7 @@ Browser-level tests cover onboarding, short-conversation entry, correction of su
 - certainty about another person's intent
 - server-side message storage
 - publishing private aggregate weights
+- presenting the Anti-NPD Agent brand as a clinical diagnostic claim
 
 ## V2 Boundary
 
@@ -208,11 +269,13 @@ A later private mode may add transcript ingestion, automatic segmentation, perso
 V1 is ready when:
 
 - a first-time user completes the experience in under five minutes;
-- the app works without an API key or backend;
+- the Pattern Weather website works without an API key or backend;
 - all observation data remains local by default;
 - an 8-20 turn conversation produces a concise evidence-bounded Observer Note;
 - probability outputs include uncertainty and evidence quality;
 - three persona strategies can be compared for a current state;
 - a share card contains no raw message text by default;
 - automated tests verify probability calculations and privacy boundaries;
-- the deployed repository contains no material copied from the private project.
+- the deployed repository contains no material copied from the private project;
+- the Anti-NPD Agent skill validates and produces the same numeric results as the website for shared fixtures;
+- both surfaces communicate their distinct privacy boundaries before analyzing conversation text.

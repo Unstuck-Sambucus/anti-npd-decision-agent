@@ -1,0 +1,1862 @@
+{
+  "cells": [
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.6,
+        "cooling": 0.25,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.6,
+        "cooled": 0.3,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": null
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.15,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.2,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": null
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.7,
+        "cooled": 0.2,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": null
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.6,
+        "cooling": 0.2,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "以毒攻毒"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.5,
+        "cooling": 0.35,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.5,
+        "cooled": 0.35,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "以毒攻毒"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.7,
+        "cooling": 0.15,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.75,
+        "cooled": 0.15,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "以毒攻毒"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.6,
+        "cooling": 0.25,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "工作牛马"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.7,
+        "cooled": 0.2,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "工作牛马"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.75,
+        "cooling": 0.1,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.75,
+        "cooled": 0.1,
+        "escalated": 0.05,
+        "held": 0.1
+      },
+      "previous_persona": "心理师"
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.5,
+        "cooling": 0.3,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.55,
+        "cooled": 0.35,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.2,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.55,
+        "cooling": 0.25,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.6,
+        "cooled": 0.3,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.15,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.7,
+        "cooled": 0.2,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.7,
+        "cooled": 0.2,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.55,
+        "cooling": 0.3,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.55,
+        "cooled": 0.35,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "心理师",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.6,
+        "cooling": 0.25,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.6,
+        "cooling": 0.25,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.7,
+        "cooling": 0.15,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.7,
+        "cooled": 0.2,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.55,
+        "cooling": 0.3,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.6,
+        "cooled": 0.3,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.55,
+        "cooling": 0.3,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.55,
+        "cooled": 0.35,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "anxiety",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.7,
+        "cooling": 0.15,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.75,
+        "cooled": 0.15,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": null
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.7,
+        "cooling": 0.15,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.75,
+        "cooled": 0.15,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": null
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.6,
+        "cooling": 0.2,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "以毒攻毒"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.55,
+        "cooling": 0.25,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.6,
+        "cooled": 0.25,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "以毒攻毒"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.7,
+        "cooling": 0.1,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.75,
+        "cooled": 0.15,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "以毒攻毒"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.5,
+        "cooling": 0.35,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.55,
+        "cooled": 0.35,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "工作牛马"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.7,
+        "cooling": 0.15,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.7,
+        "cooled": 0.2,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "工作牛马"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.2,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "工作牛马"
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.5,
+        "cooling": 0.3,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.55,
+        "cooled": 0.3,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "心理师"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.75,
+        "cooling": 0.1,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.8,
+        "cooled": 0.1,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "心理师"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.1,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.15,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.1,
+        "escalated": 0.2,
+        "held": 0.05
+      },
+      "previous_persona": "暴怒者"
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.6,
+        "cooling": 0.25,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.55,
+        "cooling": 0.25,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.1,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.55,
+        "cooled": 0.3,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.2,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.75,
+        "cooling": 0.1,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.75,
+        "cooled": 0.15,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.15,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.1,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.2,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.55,
+        "cooling": 0.25,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.6,
+        "cooled": 0.25,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "心理师",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.75,
+        "cooling": 0.1,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.8,
+        "cooled": 0.1,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "暴怒者",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.5,
+        "cooling": 0.15,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.25,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.55,
+        "cooled": 0.15,
+        "escalated": 0.25,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.15,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.2,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.75,
+        "cooling": 0.1,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.75,
+        "cooled": 0.15,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.6,
+        "cooling": 0.25,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.25,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "pressure",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.7,
+        "cooling": 0.15,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.7,
+        "cooled": 0.2,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "scrutiny",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.25,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": null
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "scrutiny",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.2,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "以毒攻毒"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "scrutiny",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.7,
+        "cooled": 0.2,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "以毒攻毒"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "scrutiny",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.55,
+        "cooling": 0.3,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.6,
+        "cooled": 0.3,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "工作牛马"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "scrutiny",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.7,
+        "cooled": 0.2,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "scrutiny",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "scrutiny",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.7,
+        "cooled": 0.2,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "scrutiny",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.7,
+        "cooled": 0.2,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "scrutiny",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.15,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.7,
+        "cooled": 0.2,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "scrutiny",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.5,
+        "cooling": 0.35,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.55,
+        "cooled": 0.35,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "scrutiny",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.65,
+        "cooling": 0.2,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.65,
+        "cooled": 0.25,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.25,
+        "cooling": 0.6,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.3,
+        "cooled": 0.6,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": null
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.3,
+        "cooling": 0.55,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.35,
+        "cooled": 0.55,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": null
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.3,
+        "cooling": 0.55,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.35,
+        "cooled": 0.55,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": null
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.3,
+        "cooling": 0.55,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.35,
+        "cooled": 0.55,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "以毒攻毒"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.35,
+        "cooling": 0.5,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.35,
+        "cooled": 0.5,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "以毒攻毒"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.3,
+        "cooling": 0.5,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.35,
+        "cooled": 0.55,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "以毒攻毒"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.5,
+        "cooling": 0.35,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.5,
+        "cooled": 0.35,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "以毒攻毒"
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.3,
+        "cooling": 0.5,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.3,
+        "cooled": 0.55,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "工作牛马"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.4,
+        "cooling": 0.45,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.4,
+        "cooled": 0.5,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "工作牛马"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.3,
+        "cooling": 0.55,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.3,
+        "cooled": 0.6,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "工作牛马"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.45,
+        "cooling": 0.4,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.5,
+        "cooled": 0.4,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "工作牛马"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.25,
+        "cooling": 0.6,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.3,
+        "cooled": 0.6,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "心理师"
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.35,
+        "cooling": 0.5,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.35,
+        "cooled": 0.55,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.45,
+        "cooling": 0.45,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.45,
+        "cooled": 0.45,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "心理师",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.4,
+        "cooling": 0.45,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.4,
+        "cooled": 0.45,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.25,
+        "cooling": 0.6,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.3,
+        "cooled": 0.6,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.4,
+        "cooling": 0.45,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.45,
+        "cooled": 0.45,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "理想女儿"
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.3,
+        "cooling": 0.5,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.35,
+        "cooled": 0.55,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.4,
+        "cooling": 0.45,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.4,
+        "cooled": 0.45,
+        "escalated": 0.1,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "心理师",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.45,
+        "cooling": 0.4,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.5,
+        "cooled": 0.4,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.3,
+        "cooling": 0.55,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.35,
+        "cooled": 0.55,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.45,
+        "cooling": 0.35,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.5,
+        "cooled": 0.4,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "破碎者"
+    },
+    {
+      "candidate_persona": "以毒攻毒",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.3,
+        "cooling": 0.55,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.3,
+        "cooled": 0.6,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "工作牛马",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.25,
+        "cooling": 0.6,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.3,
+        "cooled": 0.6,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "理想女儿",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.25,
+        "cooling": 0.6,
+        "ordinary_contact": 0.0,
+        "pressure": 0.0,
+        "reopening": 0.05,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.3,
+        "cooled": 0.6,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    },
+    {
+      "candidate_persona": "破碎者",
+      "current_state": "soft_probe",
+      "next_state_probabilities": {
+        "anxiety": 0.05,
+        "boundary": 0.05,
+        "continued_pressure": 0.35,
+        "cooling": 0.5,
+        "ordinary_contact": 0.05,
+        "pressure": 0.0,
+        "reopening": 0.0,
+        "scrutiny": 0.0,
+        "soft_probe": 0.0
+      },
+      "outcome_probabilities": {
+        "continued": 0.4,
+        "cooled": 0.5,
+        "escalated": 0.05,
+        "held": 0.05
+      },
+      "previous_persona": "非情绪性日常"
+    }
+  ],
+  "half_life_days": 7,
+  "minimum_private_support": 20,
+  "model_version": "public-prior-v1",
+  "prior_strength": 8,
+  "probability_increment": 0.05,
+  "provenance": [
+    "creator-derived",
+    "privacy-coarsened",
+    "not population-calibrated"
+  ]
+}

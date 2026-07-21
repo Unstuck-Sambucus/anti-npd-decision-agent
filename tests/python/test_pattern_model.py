@@ -2,6 +2,8 @@ from datetime import datetime, timezone
 import importlib.util
 import json
 from pathlib import Path
+import subprocess
+import sys
 
 import pytest
 
@@ -126,3 +128,51 @@ def test_candidates_use_deterministic_tie_breaking(engine, prior, sparse_payload
     result = engine(prior, sparse_payload)
     personas = [candidate["persona"] for candidate in result["candidates"]]
     assert personas == sorted(personas)
+
+
+def test_rejects_conflicting_public_prior_strength(engine, prior, sparse_payload):
+    prior["prior_strength"] = 7
+
+    with pytest.raises(ValueError, match="prior_strength must be 8"):
+        engine(prior, sparse_payload)
+
+
+def test_rejects_public_prior_cells_below_minimum_support(engine, prior, sparse_payload):
+    prior["cells"][0]["effective_sample_size"] = 19.99
+
+    with pytest.raises(ValueError, match="effective_sample_size.*at least 20"):
+        engine(prior, sparse_payload)
+
+
+def test_cli_writes_valid_json_to_stdout(tmp_path, prior, sparse_payload):
+    prior_path = tmp_path / "public-prior.json"
+    prior_path.write_text(json.dumps(prior), encoding="utf-8")
+
+    result = subprocess.run(
+        [sys.executable, str(MODULE_PATH), "--prior", str(prior_path)],
+        input=json.dumps(sparse_payload),
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 0
+    assert result.stderr == ""
+    assert json.loads(result.stdout)["candidates"]
+
+
+def test_cli_reports_malformed_json_to_stderr_and_fails(tmp_path, prior):
+    prior_path = tmp_path / "public-prior.json"
+    prior_path.write_text(json.dumps(prior), encoding="utf-8")
+
+    result = subprocess.run(
+        [sys.executable, str(MODULE_PATH), "--prior", str(prior_path)],
+        input="{not valid json",
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode != 0
+    assert result.stdout == ""
+    assert result.stderr.startswith("pattern_model: ")

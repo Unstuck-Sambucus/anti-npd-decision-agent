@@ -24,6 +24,9 @@ DEFAULT_UTILITY = {
     "escalated": -1.0,
 }
 
+PUBLIC_PRIOR_STRENGTH = 8.0
+MINIMUM_PUBLIC_CELL_EFFECTIVE_SAMPLE_SIZE = 20.0
+
 
 def recency_weight(
     occurred_at: datetime | None, as_of: datetime, half_life_days: float = 7.0
@@ -89,6 +92,24 @@ def _mean_distribution(cells: list[dict], name: str) -> dict[str, float]:
     return _normalize(totals)
 
 
+def _validate_public_prior(cells: list[dict], prior: dict, metadata: dict) -> None:
+    for source in (prior, metadata):
+        if "prior_strength" in source and source["prior_strength"] != PUBLIC_PRIOR_STRENGTH:
+            raise ValueError("public prior prior_strength must be 8")
+
+    for index, cell in enumerate(cells):
+        support = cell.get("effective_sample_size")
+        if (
+            not isinstance(support, (int, float))
+            or isinstance(support, bool)
+            or support < MINIMUM_PUBLIC_CELL_EFFECTIVE_SAMPLE_SIZE
+        ):
+            raise ValueError(
+                "public prior cell "
+                f"{index} effective_sample_size must be at least 20"
+            )
+
+
 def _matches(level: str, item: dict, payload: dict, persona: str) -> bool:
     if level == "global_prior":
         return True
@@ -130,10 +151,11 @@ def compute_model(prior: dict, payload: dict) -> dict:
     if as_of is None:
         raise ValueError("as_of is required")
     metadata = payload.get("public_prior", {})
-    prior_strength = float(prior.get("prior_strength", metadata.get("prior_strength", 8)))
+    _validate_public_prior(cells, prior, metadata)
+    prior_strength = PUBLIC_PRIOR_STRENGTH
     half_life_days = float(prior.get("half_life_days", metadata.get("half_life_days", 7)))
-    if prior_strength <= 0 or half_life_days <= 0:
-        raise ValueError("prior_strength and half_life_days must be positive")
+    if half_life_days <= 0:
+        raise ValueError("half_life_days must be positive")
 
     candidates = []
     for persona in payload["candidate_personas"]:

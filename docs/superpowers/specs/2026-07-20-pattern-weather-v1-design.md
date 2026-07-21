@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Pattern Weather is a privacy-first communication pattern navigator for recurring high-friction relationships. It helps a person describe a handful of recent interactions, see a probabilistic map of what tends to happen next, and compare several response styles without diagnosing either person or claiming certainty.
+Pattern Weather is a privacy-first communication pattern navigator for recurring high-friction relationships. It helps a person describe a handful of recent interactions, see a probabilistic map of what tends to happen next, and compare several memorable response personas without diagnosing either person or claiming certainty.
 
-V1 is intentionally small: a new user should be able to enter five observations, understand one recurring loop, compare three response styles, and export a sanitized pattern card in under five minutes.
+V1 is intentionally small: a new user should be able to enter five observations, understand one recurring loop, compare three persona strategies, and export a sanitized pattern card in under five minutes.
 
 ## Product Boundary
 
@@ -23,7 +23,9 @@ Working name:
 
 The initial repository slug contains `anti-npd`, but that wording is treated as an implementation detail. It does not appear in the product name, page metadata, interface copy, examples, generated cards, or public description. The repository may be renamed later without changing the application.
 
-Core framing: a weather forecast for communication patterns. Probabilities describe observed transitions, not truths about a person.
+Core framing: a weather forecast for communication patterns, paired with a small cast of response personas. Probabilities describe observed transitions, not truths about a person.
+
+The personas are strategy archetypes, not personality types. A user can move between them from one interaction to the next. The interface consistently says "response mode" or "persona used in this turn" and never labels the user as permanently being one of them.
 
 The interface is bilingual, with Chinese as the initial default and English available from the first release.
 
@@ -33,12 +35,12 @@ The interface is bilingual, with Chinese as the initial default and English avai
 2. Start with a synthetic walkthrough or create a blank local profile.
 3. Enter 5-10 observations. Each observation contains:
    - their message or a short paraphrase;
-   - my response or response style;
+   - my response and the persona used;
    - what happened next;
    - an optional timestamp.
 4. Assign or confirm neutral state and action labels.
 5. View a pattern map with transition probabilities and uncertainty.
-6. Compare three response styles for the current situation.
+6. Compare three persona options for the current situation.
 7. Export a sanitized card containing labels and probabilities, never raw text by default.
 
 ## Vocabulary
@@ -55,14 +57,20 @@ The interface is bilingual, with Chinese as the initial default and English avai
 - continued pressure
 - reopening
 
-### Response Styles
+### Response Personas
 
-- warm reassurance
-- reflective question
-- fact clarification
-- strategic mirroring
-- practical pause
-- firm boundary
+The public product keeps the original memorable Chinese labels and adds plain-language bilingual subtitles:
+
+- `心理师` / Reflective Guide: asks a question that redirects attention toward the underlying feeling or concern.
+- `破碎者` / Reality Breaker: corrects the frame with concise facts and practical reality.
+- `以毒攻毒` / Strategic Mirror: reuses the other person's language or logic to expose or redirect the frame.
+- `工作牛马` / Busy Deflector: lowers emotional oxygen through a practical pause, delay, or limited availability.
+- `暴怒者` / Hard Boundary: states a cold, compressed boundary without extended argument.
+- `理想女儿` / Ideal Daughter: uses structured warmth, reassurance, and relational continuity.
+
+`非情绪性日常` / Everyday Mode is a neutral baseline for ordinary banter, logistics, and low-stakes contact. It is shown in history but is not ranked as a conflict-response persona.
+
+A turn may have one primary persona and one optional blend. Probability calculations use the primary persona in V1; blends are preserved for display and future modeling.
 
 ### Outcomes
 
@@ -77,13 +85,13 @@ These labels remain editable so users can correct a poor classification.
 
 V1 uses a transparent Bayesian state-transition model rather than model fine-tuning.
 
-For each current state and response style, the app stores local outcome counts. Synthetic prior counts prevent extreme conclusions from one or two observations. Each new observation updates the posterior distribution locally.
+For each current state and primary persona, the app stores local outcome counts. Synthetic prior counts prevent extreme conclusions from one or two observations. Each new observation updates the posterior distribution locally.
 
 The interface reports probability ranges rather than false precision, for example: `estimated cooling probability: 48-67%`. It shows an evidence label such as very limited, emerging, or established, based on effective sample size.
 
 Recent observations receive more weight through exponential decay. The default half-life is seven days, with a control that lets users favor recent change or stable history.
 
-Response ranking uses an explicit expected-utility score calculated from the posterior outcome probabilities. The default utility favors cooling and holding without presenting the result as advice or certainty. Users can inspect how the score was calculated.
+Persona ranking uses an explicit expected-utility score calculated from the posterior outcome probabilities. The default utility favors cooling and holding without presenting the result as advice or certainty. Users can inspect how the score was calculated.
 
 ## Classification
 
@@ -110,10 +118,10 @@ V1 is a single-page experience with four lightweight sections:
 
 1. **Observe**: add or edit recent interactions.
 2. **Pattern**: view a small state-transition map and confidence indicators.
-3. **Next Turn**: compare three response styles with estimated outcomes and uncertainty.
+3. **Next Turn**: compare three persona cards with sample phrasing, estimated outcomes, and uncertainty.
 4. **Share**: export a sanitized visual card or local JSON backup.
 
-The visual direction is calm and non-clinical: weather-map cues, soft directional movement, and plain-language uncertainty. It avoids therapy-dashboard aesthetics and emotionally loaded red-alert styling.
+The visual direction is calm and non-clinical, with weather-map cues, soft directional movement, and plain-language uncertainty. The persona cards provide the eye-catching, expressive layer: each has a distinct symbol, color, and short voice example without turning the surrounding interface into a therapy dashboard or red-alert system.
 
 ## Architecture
 
@@ -131,7 +139,7 @@ Recommended stack:
 
 Modules are isolated by responsibility:
 
-- `domain`: states, actions, outcomes, and observation schema
+- `domain`: states, personas, outcomes, and observation schema
 - `probability`: priors, decay, posterior calculation, uncertainty, ranking
 - `storage`: local persistence, export, import, deletion, migrations
 - `classification`: manual flow and optional browser heuristics
@@ -177,7 +185,7 @@ V1 is ready when:
 - the app works without an API key or backend;
 - all observation data remains local by default;
 - probability outputs include uncertainty and evidence quality;
-- three response styles can be compared for a current state;
+- three persona strategies can be compared for a current state;
 - a share card contains no raw message text by default;
 - automated tests verify probability calculations and privacy boundaries;
 - the deployed repository contains no material copied from the private project.

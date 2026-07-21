@@ -23,6 +23,13 @@ def assert_invalid(schema, contract):
         Draft202012Validator(schema).validate(contract)
 
 
+def assert_invalid_prior_cell(schema, prior_cell):
+    prior_cell_schema = deepcopy(schema["$defs"]["PriorCell"])
+    prior_cell_schema["$defs"] = schema["$defs"]
+    with pytest.raises(ValidationError):
+        Draft202012Validator(prior_cell_schema).validate(prior_cell)
+
+
 def test_basic_transition_fixture_matches_schema(schema, contract):
     Draft202012Validator(schema).validate(contract)
 
@@ -42,7 +49,7 @@ def test_non_rankable_candidate_persona_is_rejected(schema, contract):
     assert_invalid(schema, contract)
 
 
-def test_invalid_probability_map_key_is_rejected(schema):
+def test_invalid_probability_map_key_is_rejected_by_prior_cell_definition(schema):
     prior_cell = {
         "current_state": "pressure",
         "previous_persona": None,
@@ -51,8 +58,102 @@ def test_invalid_probability_map_key_is_rejected(schema):
         "outcome_probabilities": {"cooled": 0.25, "held": 0.25, "continued": 0.25, "escalated": 0.25},
         "effective_sample_size": 20
     }
-    with pytest.raises(ValidationError):
-        Draft202012Validator(schema).validate(prior_cell)
+    assert_invalid_prior_cell(schema, prior_cell)
+
+
+def test_public_prior_cell_requires_minimum_effective_sample_size(schema):
+    prior_cell = {
+        "current_state": "pressure",
+        "previous_persona": None,
+        "candidate_persona": "工作牛马",
+        "next_state_probabilities": {
+            "ordinary_contact": 0.05,
+            "soft_probe": 0.05,
+            "anxiety": 0.1,
+            "scrutiny": 0.1,
+            "pressure": 0.2,
+            "boundary": 0.1,
+            "cooling": 0.15,
+            "continued_pressure": 0.15,
+            "reopening": 0.1,
+        },
+        "outcome_probabilities": {
+            "cooled": 0.25,
+            "held": 0.25,
+            "continued": 0.25,
+            "escalated": 0.25,
+        },
+        "effective_sample_size": 19,
+    }
+    assert_invalid_prior_cell(schema, prior_cell)
+
+
+@pytest.mark.parametrize("map_name", ["next_state_probabilities", "outcome_probabilities"])
+def test_probability_maps_require_every_canonical_key(schema, map_name):
+    prior_cell = {
+        "current_state": "pressure",
+        "previous_persona": None,
+        "candidate_persona": "工作牛马",
+        "next_state_probabilities": {
+            "ordinary_contact": 0.05,
+            "soft_probe": 0.05,
+            "anxiety": 0.1,
+            "scrutiny": 0.1,
+            "pressure": 0.2,
+            "boundary": 0.1,
+            "cooling": 0.15,
+            "continued_pressure": 0.15,
+            "reopening": 0.1,
+        },
+        "outcome_probabilities": {
+            "cooled": 0.25,
+            "held": 0.25,
+            "continued": 0.25,
+            "escalated": 0.25,
+        },
+        "effective_sample_size": 20,
+    }
+    del prior_cell[map_name][next(iter(prior_cell[map_name]))]
+    assert_invalid_prior_cell(schema, prior_cell)
+
+
+@pytest.mark.parametrize("map_name", ["next_state_probabilities", "outcome_probabilities"])
+def test_probability_maps_require_five_percentage_point_increments(schema, map_name):
+    prior_cell = {
+        "current_state": "pressure",
+        "previous_persona": None,
+        "candidate_persona": "工作牛马",
+        "next_state_probabilities": {
+            "ordinary_contact": 0.05,
+            "soft_probe": 0.05,
+            "anxiety": 0.1,
+            "scrutiny": 0.1,
+            "pressure": 0.2,
+            "boundary": 0.1,
+            "cooling": 0.15,
+            "continued_pressure": 0.15,
+            "reopening": 0.1,
+        },
+        "outcome_probabilities": {
+            "cooled": 0.25,
+            "held": 0.25,
+            "continued": 0.25,
+            "escalated": 0.25,
+        },
+        "effective_sample_size": 20,
+    }
+    prior_cell[map_name][next(iter(prior_cell[map_name]))] = 0.01
+    assert_invalid_prior_cell(schema, prior_cell)
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["provenance", "minimum_private_support", "probability_increment", "prior_strength", "half_life_days"],
+)
+def test_public_prior_metadata_fields_are_required(schema, contract, field):
+    invalid_contract = deepcopy(contract)
+    del invalid_contract["public_prior"][field]
+    assert_invalid(schema, invalid_contract)
 
 
 @pytest.mark.parametrize(

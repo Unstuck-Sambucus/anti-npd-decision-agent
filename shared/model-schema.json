@@ -26,28 +26,38 @@
     "StateProbabilityMap": {
       "type": "object",
       "additionalProperties": false,
-      "minProperties": 1,
+      "required": [
+        "ordinary_contact",
+        "soft_probe",
+        "anxiety",
+        "scrutiny",
+        "pressure",
+        "boundary",
+        "cooling",
+        "continued_pressure",
+        "reopening"
+      ],
       "properties": {
-        "ordinary_contact": {"type": "number", "minimum": 0, "maximum": 1},
-        "soft_probe": {"type": "number", "minimum": 0, "maximum": 1},
-        "anxiety": {"type": "number", "minimum": 0, "maximum": 1},
-        "scrutiny": {"type": "number", "minimum": 0, "maximum": 1},
-        "pressure": {"type": "number", "minimum": 0, "maximum": 1},
-        "boundary": {"type": "number", "minimum": 0, "maximum": 1},
-        "cooling": {"type": "number", "minimum": 0, "maximum": 1},
-        "continued_pressure": {"type": "number", "minimum": 0, "maximum": 1},
-        "reopening": {"type": "number", "minimum": 0, "maximum": 1}
+        "ordinary_contact": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
+        "soft_probe": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
+        "anxiety": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
+        "scrutiny": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
+        "pressure": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
+        "boundary": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
+        "cooling": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
+        "continued_pressure": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
+        "reopening": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05}
       }
     },
     "OutcomeProbabilityMap": {
       "type": "object",
       "additionalProperties": false,
-      "minProperties": 1,
+      "required": ["cooled", "held", "continued", "escalated"],
       "properties": {
-        "cooled": {"type": "number", "minimum": 0, "maximum": 1},
-        "held": {"type": "number", "minimum": 0, "maximum": 1},
-        "continued": {"type": "number", "minimum": 0, "maximum": 1},
-        "escalated": {"type": "number", "minimum": 0, "maximum": 1}
+        "cooled": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
+        "held": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
+        "continued": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05},
+        "escalated": {"type": "number", "minimum": 0, "maximum": 1, "multipleOf": 0.05}
       }
     },
     "PublicPriorMetadata": {
@@ -93,7 +103,7 @@
         "candidate_persona": {"$ref": "#/$defs/RankablePersona"},
         "next_state_probabilities": {"$ref": "#/$defs/StateProbabilityMap"},
         "outcome_probabilities": {"$ref": "#/$defs/OutcomeProbabilityMap"},
-        "effective_sample_size": {"type": "number", "minimum": 0}
+        "effective_sample_size": {"type": "number", "minimum": 20}
       }
     },
     "ModelInput": {

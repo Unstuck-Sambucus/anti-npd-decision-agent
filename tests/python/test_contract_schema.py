@@ -56,12 +56,39 @@ def test_invalid_probability_map_key_is_rejected_by_prior_cell_definition(schema
         "candidate_persona": "工作牛马",
         "next_state_probabilities": {"cooling": 0.5, "unknown_state": 0.5},
         "outcome_probabilities": {"cooled": 0.25, "held": 0.25, "continued": 0.25, "escalated": 0.25},
-        "effective_sample_size": 20
     }
     assert_invalid_prior_cell(schema, prior_cell)
 
 
-def test_public_prior_cell_requires_minimum_effective_sample_size(schema):
+def test_public_prior_cell_does_not_require_effective_sample_size(schema):
+    prior_cell = {
+        "current_state": "pressure",
+        "previous_persona": None,
+        "candidate_persona": "工作牛马",
+        "next_state_probabilities": {
+            "ordinary_contact": 0.0,
+            "soft_probe": 0.0,
+            "anxiety": 0.0,
+            "scrutiny": 0.0,
+            "pressure": 0.0,
+            "boundary": 0.0,
+            "cooling": 0.0,
+            "continued_pressure": 0.0,
+            "reopening": 0.0,
+        },
+        "outcome_probabilities": {
+            "cooled": 0.0,
+            "held": 0.0,
+            "continued": 0.0,
+            "escalated": 0.0,
+        },
+    }
+    prior_cell_schema = deepcopy(schema["$defs"]["PriorCell"])
+    prior_cell_schema["$defs"] = schema["$defs"]
+    Draft202012Validator(prior_cell_schema).validate(prior_cell)
+
+
+def test_public_prior_cell_rejects_effective_sample_size(schema):
     prior_cell = {
         "current_state": "pressure",
         "previous_persona": None,
@@ -83,7 +110,7 @@ def test_public_prior_cell_requires_minimum_effective_sample_size(schema):
             "continued": 0.25,
             "escalated": 0.25,
         },
-        "effective_sample_size": 19,
+        "effective_sample_size": 20,
     }
     assert_invalid_prior_cell(schema, prior_cell)
 
@@ -111,7 +138,6 @@ def test_probability_maps_require_every_canonical_key(schema, map_name):
             "continued": 0.25,
             "escalated": 0.25,
         },
-        "effective_sample_size": 20,
     }
     del prior_cell[map_name][next(iter(prior_cell[map_name]))]
     assert_invalid_prior_cell(schema, prior_cell)
@@ -140,7 +166,6 @@ def test_probability_maps_require_five_percentage_point_increments(schema, map_n
             "continued": 0.25,
             "escalated": 0.25,
         },
-        "effective_sample_size": 20,
     }
     prior_cell[map_name][next(iter(prior_cell[map_name]))] = 0.01
     assert_invalid_prior_cell(schema, prior_cell)

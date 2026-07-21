@@ -41,6 +41,12 @@ def prior():
     ]
     return {
         "model_version": "public-prior-v1",
+        "provenance": [
+            "creator-derived",
+            "privacy-coarsened",
+            "not population-calibrated",
+        ],
+        "minimum_private_support": 20,
         "prior_strength": 8,
         "half_life_days": 7,
         "cells": [
@@ -57,7 +63,6 @@ def prior():
                     "continued": 0.0,
                     "escalated": 0.0,
                 },
-                "effective_sample_size": 20,
             },
             {
                 "current_state": "pressure",
@@ -73,7 +78,6 @@ def prior():
                     "continued": 1.0,
                     "escalated": 0.0,
                 },
-                "effective_sample_size": 20,
             },
         ],
     }
@@ -137,10 +141,20 @@ def test_rejects_conflicting_public_prior_strength(engine, prior, sparse_payload
         engine(prior, sparse_payload)
 
 
-def test_rejects_public_prior_cells_below_minimum_support(engine, prior, sparse_payload):
-    prior["cells"][0]["effective_sample_size"] = 19.99
+def test_accepts_audited_public_prior_without_per_cell_support(engine, sparse_payload):
+    prior = json.loads((ROOT / "models/public-prior-v1.json").read_text())
 
-    with pytest.raises(ValueError, match="effective_sample_size.*at least 20"):
+    result = engine(prior, sparse_payload)
+
+    assert result["candidates"]
+
+
+def test_rejects_public_prior_metadata_below_minimum_private_support(
+    engine, prior, sparse_payload
+):
+    prior["minimum_private_support"] = 19
+
+    with pytest.raises(ValueError, match="minimum_private_support must be at least 20"):
         engine(prior, sparse_payload)
 
 

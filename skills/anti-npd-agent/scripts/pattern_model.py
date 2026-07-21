@@ -25,7 +25,12 @@ DEFAULT_UTILITY = {
 }
 
 PUBLIC_PRIOR_STRENGTH = 8.0
-MINIMUM_PUBLIC_CELL_EFFECTIVE_SAMPLE_SIZE = 20.0
+MINIMUM_PRIVATE_SUPPORT = 20.0
+REQUIRED_PUBLIC_PRIOR_PROVENANCE = [
+    "creator-derived",
+    "privacy-coarsened",
+    "not population-calibrated",
+]
 
 
 def recency_weight(
@@ -92,22 +97,19 @@ def _mean_distribution(cells: list[dict], name: str) -> dict[str, float]:
     return _normalize(totals)
 
 
-def _validate_public_prior(cells: list[dict], prior: dict, metadata: dict) -> None:
+def _validate_public_prior(prior: dict, metadata: dict) -> None:
     for source in (prior, metadata):
-        if "prior_strength" in source and source["prior_strength"] != PUBLIC_PRIOR_STRENGTH:
+        if source.get("prior_strength") != PUBLIC_PRIOR_STRENGTH:
             raise ValueError("public prior prior_strength must be 8")
-
-    for index, cell in enumerate(cells):
-        support = cell.get("effective_sample_size")
+        support = source.get("minimum_private_support")
         if (
             not isinstance(support, (int, float))
             or isinstance(support, bool)
-            or support < MINIMUM_PUBLIC_CELL_EFFECTIVE_SAMPLE_SIZE
+            or support < MINIMUM_PRIVATE_SUPPORT
         ):
-            raise ValueError(
-                "public prior cell "
-                f"{index} effective_sample_size must be at least 20"
-            )
+            raise ValueError("public prior minimum_private_support must be at least 20")
+        if source.get("provenance") != REQUIRED_PUBLIC_PRIOR_PROVENANCE:
+            raise ValueError("public prior provenance is required")
 
 
 def _matches(level: str, item: dict, payload: dict, persona: str) -> bool:
@@ -151,7 +153,7 @@ def compute_model(prior: dict, payload: dict) -> dict:
     if as_of is None:
         raise ValueError("as_of is required")
     metadata = payload.get("public_prior", {})
-    _validate_public_prior(cells, prior, metadata)
+    _validate_public_prior(prior, metadata)
     prior_strength = PUBLIC_PRIOR_STRENGTH
     half_life_days = float(prior.get("half_life_days", metadata.get("half_life_days", 7)))
     if half_life_days <= 0:

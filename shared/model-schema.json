@@ -96,14 +96,13 @@
     "PriorCell": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["current_state", "previous_persona", "candidate_persona", "next_state_probabilities", "outcome_probabilities", "effective_sample_size"],
+      "required": ["current_state", "previous_persona", "candidate_persona", "next_state_probabilities", "outcome_probabilities"],
       "properties": {
         "current_state": {"$ref": "#/$defs/State"},
         "previous_persona": {"anyOf": [{"$ref": "#/$defs/Persona"}, {"type": "null"}]},
         "candidate_persona": {"$ref": "#/$defs/RankablePersona"},
         "next_state_probabilities": {"$ref": "#/$defs/StateProbabilityMap"},
-        "outcome_probabilities": {"$ref": "#/$defs/OutcomeProbabilityMap"},
-        "effective_sample_size": {"type": "number", "minimum": 20}
+        "outcome_probabilities": {"$ref": "#/$defs/OutcomeProbabilityMap"}
       }
     },
     "ModelInput": {

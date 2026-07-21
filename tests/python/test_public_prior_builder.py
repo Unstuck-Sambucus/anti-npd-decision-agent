@@ -1,5 +1,7 @@
 import importlib.util
 import json
+import sqlite3
+import stat
 from pathlib import Path
 import subprocess
 import sys
@@ -14,6 +16,11 @@ FIXTURE_SPEC = importlib.util.spec_from_file_location("synthetic_db", FIXTURE_MO
 assert FIXTURE_SPEC is not None and FIXTURE_SPEC.loader is not None
 synthetic_db = importlib.util.module_from_spec(FIXTURE_SPEC)
 FIXTURE_SPEC.loader.exec_module(synthetic_db)
+
+BUILDER_SPEC = importlib.util.spec_from_file_location("public_prior_builder", BUILDER)
+assert BUILDER_SPEC is not None and BUILDER_SPEC.loader is not None
+public_prior_builder = importlib.util.module_from_spec(BUILDER_SPEC)
+BUILDER_SPEC.loader.exec_module(public_prior_builder)
 
 
 @pytest.fixture
@@ -63,3 +70,103 @@ def test_builder_writes_required_fixed_metadata(builder_output):
     assert builder_output["probability_increment"] == 0.05
     assert builder_output["prior_strength"] == 8
     assert builder_output["half_life_days"] == 7
+
+
+def test_builder_rejects_output_path_resolving_to_private_database(tmp_path):
+    database = tmp_path / "synthetic.sqlite"
+    synthetic_db.create_synthetic_db(database)
+    original_bytes = database.read_bytes()
+
+    result = subprocess.run(
+        [sys.executable, str(BUILDER), "--db", str(database), "--output", str(tmp_path / "." / database.name)],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+
+    assert result.returncode == 1
+    assert "must not resolve to the private database" in result.stderr
+    assert database.read_bytes() == original_bytes
+
+
+def test_builder_reads_a_read_only_database_without_modifying_it(tmp_path):
+    database = tmp_path / "synthetic.sqlite"
+    output = tmp_path / "public-prior.json"
+    synthetic_db.create_synthetic_db(database)
+    original_bytes = database.read_bytes()
+    database.chmod(stat.S_IRUSR | stat.S_IRGRP | stat.S_IROTH)
+    try:
+        result = subprocess.run(
+            [sys.executable, str(BUILDER), "--db", str(database), "--output", str(output)],
+            text=True,
+            capture_output=True,
+            check=False,
+        )
+    finally:
+        database.chmod(stat.S_IRUSR | stat.S_IWUSR)
+
+    assert result.returncode == 0, result.stderr
+    assert database.read_bytes() == original_bytes
+
+
+def test_read_observations_treats_exactly_forty_eight_hours_as_consecutive(tmp_path):
+    database = tmp_path / "boundary.sqlite"
+    _create_boundary_database(database)
+
+    observations = public_prior_builder.read_observations(database)
+
+    assert observations[1]["previous_persona"] == "理想女儿"
+
+
+def test_read_observations_resets_previous_persona_past_forty_eight_hours(tmp_path):
+    database = tmp_path / "boundary.sqlite"
+    _create_boundary_database(database, extra_seconds=1)
+
+    observations = public_prior_builder.read_observations(database)
+
+    assert observations[1]["previous_persona"] is None
+
+
+def test_outcome_mapping_applies_escalation_priority_over_other_signals():
+    row = {
+        "immediate_outcome": "deescalated",
+        "forty_eight_h_behavior": "new_offensive",
+    }
+
+    assert public_prior_builder.outcome_for(row) == "escalated"
+
+
+def test_largest_remainder_rounding_preserves_distribution_total():
+    distribution = public_prior_builder.round_distribution(
+        ("cooled", "held", "continued", "escalated"),
+        public_prior_builder.Counter({"cooled": 5, "held": 4, "continued": 3}),
+    )
+
+    assert sum(distribution.values()) == 1.0
+    assert all(abs(value * 20 - round(value * 20)) < 1e-9 for value in distribution.values())
+    assert distribution == {"cooled": 0.4, "held": 0.3, "continued": 0.25, "escalated": 0.05}
+
+
+def _create_boundary_database(path: Path, extra_seconds: int = 0) -> None:
+    connection = sqlite3.connect(path)
+    try:
+        connection.executescript(synthetic_db.SCHEMA)
+        connection.executemany(
+            "INSERT INTO exchanges (id, her_timestamp) VALUES (?, ?)",
+            [
+                (1, "2030-01-01T00:00:00+00:00"),
+                (2, f"2030-01-03T00:00:{extra_seconds:02d}+00:00"),
+            ],
+        )
+        connection.executemany(
+            """INSERT INTO annotations
+            (exchange_id, trigger_type, persona_used, immediate_outcome, forty_eight_h_behavior)
+            VALUES (?, ?, ?, ?, ?)""",
+            [
+                (1, "非情绪性日常", "理想女儿", "topic_closed", "silence"),
+                (2, "控制攻势", "工作牛马", "deescalated", "warm_shift"),
+            ],
+        )
+        connection.commit()
+    finally:
+        connection.close()

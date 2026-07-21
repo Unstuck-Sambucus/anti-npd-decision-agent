@@ -82,7 +82,8 @@ def round_distribution(keys: tuple[str, ...], counts: Counter[str]) -> dict[str,
     remaining = int(round(1 / PROBABILITY_INCREMENT)) - sum(buckets.values())
     for key in sorted(keys, key=lambda item: (-(scaled[item] - buckets[item]), item))[:remaining]:
         buckets[key] += 1
-    return {key: buckets[key] * PROBABILITY_INCREMENT for key in keys}
+    increments = int(round(1 / PROBABILITY_INCREMENT))
+    return {key: buckets[key] / increments for key in keys}
 
 
 def read_observations(db_path: Path) -> list[dict[str, object]]:
@@ -163,12 +164,24 @@ def build_public_prior(db_path: Path) -> dict[str, object]:
     }
 
 
+def output_conflicts_with_database(db_path: Path, output_path: Path) -> bool:
+    """Reject aliases that would overwrite the read-only source database."""
+    if db_path.resolve() == output_path.resolve():
+        return True
+    try:
+        return db_path.samefile(output_path)
+    except OSError:
+        return False
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     try:
+        if output_conflicts_with_database(args.db, args.output):
+            raise ValueError("--output must not resolve to the private database")
         prior = build_public_prior(args.db)
         args.output.write_text(json.dumps(prior, ensure_ascii=False, sort_keys=True, indent=2) + "\n", encoding="utf-8")
     except (OSError, ValueError, sqlite3.Error) as error:

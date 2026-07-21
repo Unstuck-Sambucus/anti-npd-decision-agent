@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Pattern Weather is a privacy-first communication pattern navigator for recurring high-friction relationships. It helps a person describe a handful of recent interactions, see a probabilistic map of what tends to happen next, and compare several memorable response personas without diagnosing either person or claiming certainty.
+Pattern Weather is a privacy-first communication pattern navigator for recurring high-friction relationships. It helps a person enter one short conversation, receive a calm third-person observation of its flow, see a probabilistic map of what may happen next, and compare several memorable response personas without diagnosing either person or claiming certainty.
 
-V1 is intentionally small: a new user should be able to enter five observations, understand one recurring loop, compare three persona strategies, and export a sanitized pattern card in under five minutes.
+V1 is intentionally small: a new user should be able to enter roughly 8-20 conversational turns, understand the interaction pattern visible in that sample, compare three persona strategies, and export a sanitized pattern card in under five minutes.
 
 ## Product Boundary
 
@@ -33,15 +33,33 @@ The interface is bilingual, with Chinese as the initial default and English avai
 
 1. Choose a relationship type: parent, partner, colleague, friend, or custom.
 2. Start with a synthetic walkthrough or create a blank local profile.
-3. Enter 5-10 observations. Each observation contains:
-   - their message or a short paraphrase;
-   - my response and the persona used;
-   - what happened next;
-   - an optional timestamp.
-4. Assign or confirm neutral state and action labels.
-5. View a pattern map with transition probabilities and uncertainty.
-6. Compare three persona options for the current situation.
-7. Export a sanitized card containing labels and probabilities, never raw text by default.
+3. Enter or paste one short conversation of roughly 8-20 turns and identify the two speakers.
+4. Review suggested flow-state labels and select the persona used in each user turn. Browser-side heuristics may suggest labels, but the user confirms them.
+5. Receive a third-person Observer Note describing what is presented in this conversation flow.
+6. View a compact pattern map with transition probabilities and uncertainty.
+7. Compare three persona options for the next turn.
+8. Optionally save the conversation as a local observation. One or two days of saved samples begin adapting the local weights.
+9. Export a sanitized card containing the Observer Note, labels, and probabilities, never raw conversation text by default.
+
+## Observer Note
+
+The Observer Note is the central output of V1. It uses a psychologist-adjacent observational voice: emotionally literate, specific, and structurally curious, but never clinical, diagnostic, or authoritative.
+
+It reports only what can reasonably be observed within the submitted sample. It does not generalize ten sentences into a permanent relationship diagnosis. Every note begins with a scope marker such as: `在这段对话里，我看到的是……` and ends with an evidence marker such as: `这是基于 14 个对话回合的暂时观察，不代表整段关系。`
+
+The note is assembled from confirmed states, persona selections, turn order, repetition, response timing when available, and observed outcomes. It contains five short sections:
+
+1. **Conversation shape**: the visible sequence, such as soft contact -> scrutiny -> explanation -> temporary cooling.
+2. **Emotional regulation pattern**: who appears to increase, hold, redirect, or lower the interaction temperature, described without assigning motive.
+3. **Persona movement**: which response personas appeared and whether the user switched or blended modes.
+4. **What changed and what stayed unresolved**: the immediate ending versus the issue that remained open.
+5. **Evidence boundary**: sample size, missing context, and confidence level.
+
+The writing should feel like a concise human observation rather than a metrics dump. A synthetic example might read:
+
+> 在这 12 个回合里，开场是普通询问，但在信息没有立即补全后，互动很快进入了审视。你先用了理想女儿维持连接，随后切换到破碎者澄清事实。这个切换托住了局面，却没有让原来的问题真正关闭。对话最后降温了，但更像暂时停靠，而不是达成共识。这只是对当前样本的观察，证据仍然有限。
+
+The public repository uses newly written synthetic examples only. It does not reuse wording, story details, statistics, or interpretations from the private relationship report.
 
 ## Vocabulary
 
@@ -93,9 +111,11 @@ Recent observations receive more weight through exponential decay. The default h
 
 Persona ranking uses an explicit expected-utility score calculated from the posterior outcome probabilities. The default utility favors cooling and holding without presenting the result as advice or certainty. Users can inspect how the score was calculated.
 
+The Observer Note and probability engine share the same confirmed structured labels, but remain separate modules. A note-generation failure must not prevent calculation of the pattern map, and probability changes must remain inspectable independently of the prose.
+
 ## Classification
 
-V1 must function without an API key. The default experience uses manual selection supported by lightweight browser-side heuristics. The app may suggest a label, but the user confirms it before the observation updates the model.
+V1 must function without an API key. The default experience uses manual selection supported by lightweight browser-side heuristics. The app may suggest a label, but the user confirms it before the observation updates the model. The initial Observer Note is generated locally from deterministic prose templates and confirmed structured labels.
 
 Optional AI classification is deferred until after the initial V1 release. When added, it must sit behind a clear consent boundary. Users provide their own compatible API key, held in memory for the current session only. Before a request is sent, the interface states that the selected text will leave the device. AI mode remains off by default and is never required for the core experience.
 
@@ -114,12 +134,13 @@ Optional AI classification is deferred until after the initial V1 release. When 
 
 ## Interface
 
-V1 is a single-page experience with four lightweight sections:
+V1 is a single-page experience with five lightweight sections:
 
-1. **Observe**: add or edit recent interactions.
-2. **Pattern**: view a small state-transition map and confidence indicators.
-3. **Next Turn**: compare three persona cards with sample phrasing, estimated outcomes, and uncertainty.
-4. **Share**: export a sanitized visual card or local JSON backup.
+1. **Conversation**: enter a short dialogue and confirm speakers, states, personas, and outcome.
+2. **Observer Note**: read a concise third-person account of the visible interaction flow.
+3. **Pattern**: view a small state-transition map and confidence indicators.
+4. **Next Turn**: compare three persona cards with sample phrasing, estimated outcomes, and uncertainty.
+5. **Share**: export a sanitized visual card or local JSON backup.
 
 The visual direction is calm and non-clinical, with weather-map cues, soft directional movement, and plain-language uncertainty. The persona cards provide the eye-catching, expressive layer: each has a distinct symbol, color, and short voice example without turning the surrounding interface into a therapy dashboard or red-alert system.
 
@@ -143,7 +164,8 @@ Modules are isolated by responsibility:
 - `probability`: priors, decay, posterior calculation, uncertainty, ranking
 - `storage`: local persistence, export, import, deletion, migrations
 - `classification`: manual flow and optional browser heuristics
-- `ui`: onboarding, observation entry, pattern map, response comparison, share card
+- `observer-note`: deterministic evidence-bounded prose assembled from confirmed labels
+- `ui`: onboarding, conversation entry, Observer Note, pattern map, persona comparison, share card
 - `privacy`: redaction checks and optional-AI consent boundary
 
 ## Error Handling
@@ -152,6 +174,8 @@ Modules are isolated by responsibility:
 - Imports are validated and previewed before confirmation.
 - Sparse data produces an explicit insufficient-evidence state.
 - Missing timestamps disable recency weighting for those observations rather than inventing dates.
+- An incomplete conversation can still produce a note, but the note explicitly names missing ending or outcome context.
+- Conflicting labels produce neutral language rather than forcing one interpretation.
 - Optional AI failure returns the user to manual tagging without losing their entry.
 - Browser storage failure allows an immediate JSON download before continuing in memory-only mode.
 
@@ -159,9 +183,11 @@ Modules are isolated by responsibility:
 
 The probability engine receives deterministic unit tests covering priors, posterior updates, recency decay, uncertainty intervals, and ranking stability.
 
+Observer Note tests use fixed structured conversations and verify sequence accuracy, persona references, evidence-boundary wording, avoidance of unsupported motive claims, and stable output for the same input.
+
 Privacy tests confirm that share cards exclude raw text and names, local deletion removes stored profiles, imports cannot inject unsupported fields, and the default application makes no network requests containing observation data.
 
-Browser-level tests cover onboarding, five-observation entry, correction of suggested labels, pattern rendering, response comparison, export/import, and full local deletion.
+Browser-level tests cover onboarding, short-conversation entry, correction of suggested labels, Observer Note generation, pattern rendering, persona comparison, export/import, and full local deletion.
 
 ## V1 Non-Goals
 
@@ -184,6 +210,7 @@ V1 is ready when:
 - a first-time user completes the experience in under five minutes;
 - the app works without an API key or backend;
 - all observation data remains local by default;
+- an 8-20 turn conversation produces a concise evidence-bounded Observer Note;
 - probability outputs include uncertainty and evidence quality;
 - three persona strategies can be compared for a current state;
 - a share card contains no raw message text by default;

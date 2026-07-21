@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "states": [
+    "ordinary_contact",
+    "soft_probe",
+    "anxiety",
+    "scrutiny",
+    "pressure",
+    "boundary",
+    "cooling",
+    "continued_pressure",
+    "reopening"
+  ],
+  "personas": [
+    "心理师",
+    "破碎者",
+    "以毒攻毒",
+    "工作牛马",
+    "暴怒者",
+    "理想女儿",
+    "非情绪性日常"
+  ],
+  "rankable_personas": [
+    "心理师",
+    "破碎者",
+    "以毒攻毒",
+    "工作牛马",
+    "暴怒者",
+    "理想女儿"
+  ],
+  "outcomes": ["cooled", "held", "continued", "escalated"],
+  "evidence_levels": ["very_limited", "emerging", "established"]
+}

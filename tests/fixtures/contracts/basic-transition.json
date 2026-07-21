@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "model_version": "public-prior-v1",
+  "as_of": "2026-07-20T00:00:00Z",
+  "current_state": "pressure",
+  "previous_persona": "理想女儿",
+  "candidate_personas": ["工作牛马", "心理师", "破碎者"],
+  "observations": [
+    {
+      "current_state": "pressure",
+      "previous_persona": "理想女儿",
+      "candidate_persona": "工作牛马",
+      "next_state": "cooling",
+      "outcome": "cooled",
+      "occurred_at": "2026-07-19T08:00:00Z"
+    }
+  ]
+}

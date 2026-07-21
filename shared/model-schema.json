@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anti-npd-decision-agent.example/schemas/model-schema.json",
+  "title": "Anti-NPD Decision Agent model contract",
+  "$defs": {
+    "State": {
+      "type": "string",
+      "enum": ["ordinary_contact", "soft_probe", "anxiety", "scrutiny", "pressure", "boundary", "cooling", "continued_pressure", "reopening"]
+    },
+    "Persona": {
+      "type": "string",
+      "enum": ["心理师", "破碎者", "以毒攻毒", "工作牛马", "暴怒者", "理想女儿", "非情绪性日常"]
+    },
+    "RankablePersona": {
+      "type": "string",
+      "enum": ["心理师", "破碎者", "以毒攻毒", "工作牛马", "暴怒者", "理想女儿"]
+    },
+    "Outcome": {
+      "type": "string",
+      "enum": ["cooled", "held", "continued", "escalated"]
+    },
+    "EvidenceLevel": {
+      "type": "string",
+      "enum": ["very_limited", "emerging", "established"]
+    },
+    "ProbabilityMap": {
+      "type": "object",
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+    },
+    "Observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current_state", "previous_persona", "candidate_persona", "next_state", "outcome", "occurred_at"],
+      "properties": {
+        "current_state": {"$ref": "#/$defs/State"},
+        "previous_persona": {"anyOf": [{"$ref": "#/$defs/Persona"}, {"type": "null"}]},
+        "candidate_persona": {"$ref": "#/$defs/RankablePersona"},
+        "next_state": {"$ref": "#/$defs/State"},
+        "outcome": {"$ref": "#/$defs/Outcome"},
+        "occurred_at": {"anyOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]}
+      }
+    },
+    "PriorCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["current_state", "previous_persona", "candidate_persona", "next_state_probabilities", "outcome_probabilities", "effective_sample_size"],
+      "properties": {
+        "current_state": {"$ref": "#/$defs/State"},
+        "previous_persona": {"anyOf": [{"$ref": "#/$defs/Persona"}, {"type": "null"}]},
+        "candidate_persona": {"$ref": "#/$defs/RankablePersona"},
+        "next_state_probabilities": {"$ref": "#/$defs/ProbabilityMap"},
+        "outcome_probabilities": {"$ref": "#/$defs/ProbabilityMap"},
+        "effective_sample_size": {"type": "number", "minimum": 0}
+      }
+    },
+    "ModelInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "model_version", "as_of", "current_state", "previous_persona", "candidate_personas", "observations"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "model_version": {"const": "public-prior-v1"},
+        "as_of": {"type": "string", "format": "date-time"},
+        "current_state": {"$ref": "#/$defs/State"},
+        "previous_persona": {"anyOf": [{"$ref": "#/$defs/Persona"}, {"type": "null"}]},
+        "candidate_personas": {"type": "array", "items": {"$ref": "#/$defs/RankablePersona"}, "minItems": 1, "uniqueItems": true},
+        "observations": {"type": "array", "items": {"$ref": "#/$defs/Observation"}}
+      }
+    },
+    "CandidateResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["persona", "next_state_probabilities", "outcome_probabilities", "expected_utility", "evidence_source", "effective_sample_size"],
+      "properties": {
+        "persona": {"$ref": "#/$defs/RankablePersona"},
+        "next_state_probabilities": {"$ref": "#/$defs/ProbabilityMap"},
+        "outcome_probabilities": {"$ref": "#/$defs/ProbabilityMap"},
+        "expected_utility": {"type": "number"},
+        "evidence_source": {"type": "string", "enum": ["global_prior", "candidate", "state_candidate", "state_previous_candidate"]},
+        "effective_sample_size": {"type": "number", "minimum": 0},
+        "evidence_level": {"$ref": "#/$defs/EvidenceLevel"}
+      }
+    },
+    "ModelResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "model_version", "as_of", "current_state", "candidates"],
+      "properties": {
+        "schema_version": {"const": 1},
+        "model_version": {"const": "public-prior-v1"},
+        "as_of": {"type": "string", "format": "date-time"},
+        "current_state": {"$ref": "#/$defs/State"},
+        "candidates": {"type": "array", "items": {"$ref": "#/$defs/CandidateResult"}}
+      }
+    }
+  },
+  "$ref": "#/$defs/ModelInput"
+}

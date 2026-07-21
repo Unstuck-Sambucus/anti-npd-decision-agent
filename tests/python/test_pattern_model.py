@@ -1,0 +1,128 @@
+from datetime import datetime, timezone
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+
+ROOT = Path(__file__).parents[2]
+MODULE_PATH = ROOT / "skills/anti-npd-agent/scripts/pattern_model.py"
+SPEC = importlib.util.spec_from_file_location("pattern_model", MODULE_PATH)
+assert SPEC is not None and SPEC.loader is not None
+pattern_model = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(pattern_model)
+
+compute_model = pattern_model.compute_model
+evidence_level = pattern_model.evidence_level
+marginal_interval = pattern_model.marginal_interval
+recency_weight = pattern_model.recency_weight
+
+
+@pytest.fixture
+def engine():
+    return compute_model
+
+
+@pytest.fixture
+def prior():
+    states = [
+        "ordinary_contact",
+        "soft_probe",
+        "anxiety",
+        "scrutiny",
+        "pressure",
+        "boundary",
+        "cooling",
+        "continued_pressure",
+        "reopening",
+    ]
+    return {
+        "model_version": "public-prior-v1",
+        "prior_strength": 8,
+        "half_life_days": 7,
+        "cells": [
+            {
+                "current_state": "pressure",
+                "previous_persona": "理想女儿",
+                "candidate_persona": "工作牛马",
+                "next_state_probabilities": {
+                    state: 1.0 if state == "cooling" else 0.0 for state in states
+                },
+                "outcome_probabilities": {
+                    "cooled": 1.0,
+                    "held": 0.0,
+                    "continued": 0.0,
+                    "escalated": 0.0,
+                },
+                "effective_sample_size": 20,
+            },
+            {
+                "current_state": "pressure",
+                "previous_persona": "理想女儿",
+                "candidate_persona": "心理师",
+                "next_state_probabilities": {
+                    state: 1.0 if state == "continued_pressure" else 0.0
+                    for state in states
+                },
+                "outcome_probabilities": {
+                    "cooled": 0.0,
+                    "held": 0.0,
+                    "continued": 1.0,
+                    "escalated": 0.0,
+                },
+                "effective_sample_size": 20,
+            },
+        ],
+    }
+
+
+@pytest.fixture
+def exact_payload():
+    return json.loads((ROOT / "tests/fixtures/contracts/basic-transition.json").read_text())
+
+
+@pytest.fixture
+def sparse_payload():
+    return json.loads((ROOT / "tests/fixtures/contracts/sparse-transition.json").read_text())
+
+
+def test_recency_weight_uses_seven_day_half_life():
+    as_of = datetime(2026, 7, 20, tzinfo=timezone.utc)
+    occurred = datetime(2026, 7, 13, tzinfo=timezone.utc)
+    assert recency_weight(occurred, as_of, half_life_days=7) == 0.5
+
+
+def test_evidence_levels_use_effective_sample_size():
+    assert evidence_level(2.99) == "very_limited"
+    assert evidence_level(3.0) == "emerging"
+    assert evidence_level(7.99) == "emerging"
+    assert evidence_level(8.0) == "established"
+
+
+def test_marginal_interval_bounds_the_dirichlet_mean():
+    lower, upper = marginal_interval(4.0, 8.0)
+    assert lower < 0.5 < upper
+    assert 0.0 <= lower <= upper <= 1.0
+
+
+def test_exact_transition_outranks_global_fallback(engine, prior, exact_payload):
+    result = engine(prior, exact_payload)
+    assert result["candidates"][0]["persona"] == "工作牛马"
+    assert result["candidates"][0]["evidence_source"] == "state_previous_candidate"
+
+
+def test_sparse_payload_uses_public_prior(engine, prior, sparse_payload):
+    result = engine(prior, sparse_payload)
+    assert result["candidates"][0]["evidence_source"] in {
+        "state_candidate",
+        "candidate",
+        "global_prior",
+    }
+    assert sum(result["candidates"][0]["outcome_probabilities"].values()) == 1.0
+
+
+def test_candidates_use_deterministic_tie_breaking(engine, prior, sparse_payload):
+    result = engine(prior, sparse_payload)
+    personas = [candidate["persona"] for candidate in result["candidates"]]
+    assert personas == sorted(personas)
